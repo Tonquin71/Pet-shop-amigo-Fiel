@@ -5,6 +5,8 @@ import java.util.*;
 public class Parte1 {
 
 	public static void main(String[] args) {
+		Conexao.conectar();
+		Conexao.criarTabelas();
 		System.out.print("Sistema Pet Shop Amigo Fiel Iniciado Com Sucesso\n");
 
 		Scanner scanner = new Scanner(System.in);
