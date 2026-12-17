@@ -3,6 +3,7 @@ package parte1;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.sql.Statement;
 public class Conexao {
@@ -33,5 +34,19 @@ public class Conexao {
     } catch (SQLException e) {
         System.out.println("Erro ao criar tabela: " + e.getMessage());
     }
+    }
+    public static void salvarCliente(String nome, String telefone) {
+    	String sql = "INSERT INTO clientes (nome,telefone) VALUES(?, ?)";
+    	try {
+    		Connection conexao = conectar();
+    		PreparedStatement stmt = conexao.prepareStatement(sql);
+    		stmt.setString(1, nome);
+    		stmt.setString(2, telefone);
+    		stmt.executeUpdate();
+    		System.out.println("Cliente salvo no banco de dados!");
+    		
+    	}catch (SQLException e) {
+    		System.out.println("Erro ao salvar cliente: " + e.getMessage());
+    	}
     }
 }

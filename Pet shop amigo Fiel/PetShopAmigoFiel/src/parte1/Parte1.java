@@ -27,6 +27,7 @@ public class Parte1 {
 		String telefoneCliente = scanner.nextLine();
 
 		Cliente cliente = new Cliente(nomeCliente, telefoneCliente);
+		Conexao.salvarCliente(nomeCliente, telefoneCliente);
 		int quantidadeAnimais = 3;
 
 		Hospedagem[] hospedagens = new Hospedagem[50];
