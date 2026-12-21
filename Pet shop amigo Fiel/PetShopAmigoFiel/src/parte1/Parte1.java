@@ -8,6 +8,8 @@ public class Parte1 {
 		Conexao.conectar();
 		Conexao.criarTabelas();
 		Conexao.listarClientes();
+		Conexao.salvarAnimal("Luna", "Cachorro", "Golden Retriever", 4, 24.5, 1);
+		Conexao.listarAnimaisDoCliente(1);
 		System.out.print("Sistema Pet Shop Amigo Fiel Iniciado Com Sucesso\n");
 
 		Scanner scanner = new Scanner(System.in);

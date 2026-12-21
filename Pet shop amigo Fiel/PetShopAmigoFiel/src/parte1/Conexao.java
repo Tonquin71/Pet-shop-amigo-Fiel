@@ -25,10 +25,15 @@ public class Conexao {
         String sql = "CREATE TABLE IF NOT EXISTS clientes ("
                    + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
                    + "nome TEXT, telefone TEXT)";
+        String sqlAnimais = "CREATE TABLE IF NOT EXISTS animais("
+        		+ "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+        		+ "nome TEXT, especie TEXT, raca TEXT, "
+        		+ " idade INTEGER, peso REAL, cliente_id INTEGER)";
         try {
             Connection conexao = conectar();
             Statement stmt = conexao.createStatement();
             stmt.execute(sql);
+            stmt.execute(sqlAnimais);
             System.out.println("Tabela clientes pronta!");
         } catch (SQLException e) {
             System.out.println("Erro ao criar tabela: " + e.getMessage());
@@ -62,4 +67,39 @@ public class Conexao {
             System.out.println("Erro ao listar clientes: " + e.getMessage());
         }
     }
+    
+    public static void salvarAnimal(String nome, String especie,
+    		String raca, int idade, double peso, int clienteId) {
+    String sql = "INSERT INTO animais(nome, especie, raca, idade, peso, cliente_id) VALUES (?, ?, ?, ?, ?, ?)";
+    try {
+        Connection conexao = conectar();
+        PreparedStatement stmt = conexao.prepareStatement(sql);
+        stmt.setString(1, nome);
+        stmt.setString(2, especie);
+        stmt.setString(3, raca);
+        stmt.setInt(4, idade);
+        stmt.setDouble(5, peso);
+        stmt.setInt(6, clienteId);
+        stmt.executeUpdate();
+        System.out.println("Animal salvo no banco de dados!");
+        } catch (SQLException e) {
+            System.out.println("Erro ao salvar animal: " + e.getMessage());
+        }
+    }
+    
+    public static void listarAnimaisDoCliente(int clienteId) {
+        String sql = "SELECT * FROM animais WHERE cliente_id = ?";
+        try {
+            Connection conexao = conectar();
+            PreparedStatement stmt = conexao.prepareStatement(sql);
+            stmt.setInt(1, clienteId);
+            ResultSet rs = stmt.executeQuery();
+            while (rs.next()) {
+                System.out.println(rs.getInt("id") + " - " + rs.getString("nome") + " - " + rs.getString("especie") + " - " + rs.getString("raca"));
+            }
+            } catch (SQLException e) {
+                System.out.println("Erro ao listar animais: " + e.getMessage());
+            }
 }
+}
+
