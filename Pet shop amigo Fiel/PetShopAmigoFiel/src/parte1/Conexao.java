@@ -29,11 +29,16 @@ public class Conexao {
         		+ "id INTEGER PRIMARY KEY AUTOINCREMENT, "
         		+ "nome TEXT, especie TEXT, raca TEXT, "
         		+ " idade INTEGER, peso REAL, cliente_id INTEGER)";
+        String sqlServicos = "CREATE TABLE IF NOT EXISTS servicos ("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "nome_animal TEXT, tipo TEXT, data TEXT, "
+                + "valor REAL, cliente_id INTEGER)";
         try {
             Connection conexao = conectar();
             Statement stmt = conexao.createStatement();
             stmt.execute(sql);
             stmt.execute(sqlAnimais);
+            stmt.execute(sqlServicos);
             System.out.println("Tabela clientes pronta!");
         } catch (SQLException e) {
             System.out.println("Erro ao criar tabela: " + e.getMessage());
@@ -106,5 +111,22 @@ public class Conexao {
                 System.out.println("Erro ao listar animais: " + e.getMessage());
             }
 }
+    
+    public static void salvarServico(String nomeAnimal, String tipo, String data, double valor, int clienteId) {
+        String sql = "INSERT INTO servicos (nome_animal, tipo, data, valor, cliente_id) VALUES (?, ?, ?, ?, ?)";
+        try {
+            Connection conexao = conectar();
+            PreparedStatement stmt = conexao.prepareStatement(sql);
+            stmt.setString(1, nomeAnimal);
+            stmt.setString(2, tipo);
+            stmt.setString(3, data);
+            stmt.setDouble(4, valor);
+            stmt.setInt(5, clienteId);
+            stmt.executeUpdate();
+            System.out.println("Servico salvo no banco de dados!");
+        } catch (SQLException e) {
+            System.out.println("Erro ao salvar servico: " + e.getMessage());
+        }
+    }
 }
 

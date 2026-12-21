@@ -173,6 +173,7 @@ public class Parte1 {
 									valorServico);
 
 							quantidadeServicos++;
+							Conexao.salvarServico(nomeAnimalServico, tipoServico, dataServico, valorServico, clienteId);
 
 							System.out.println("\nServico agendado com sucesso!");
 							servicos[quantidadeServicos - 1].exibirDados();
