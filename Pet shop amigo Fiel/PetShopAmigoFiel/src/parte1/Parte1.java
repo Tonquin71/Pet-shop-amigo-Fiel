@@ -211,6 +211,7 @@ public class Parte1 {
 									idade, dias, dataInicio);
 
 							quantidadeHospedagens++;
+							Conexao.salvarHospedagem(nomeAnimal, nomeClienteHospedagem, idade, dias, dataInicio, clienteId);
 
 							System.out.println("\nHospedagem agendada com sucesso!");
 						}

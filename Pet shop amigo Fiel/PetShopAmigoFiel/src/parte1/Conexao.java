@@ -33,12 +33,17 @@ public class Conexao {
                 + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
                 + "nome_animal TEXT, tipo TEXT, data TEXT, "
                 + "valor REAL, cliente_id INTEGER)";
+        String sqlHospedagens = "CREATE TABLE IF NOT EXISTS hospedagens ("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "nome_animal TEXT, nome_cliente TEXT, idade INTEGER, "
+                + "dias INTEGER, data_inicio TEXT, cliente_id INTEGER)";
         try {
             Connection conexao = conectar();
             Statement stmt = conexao.createStatement();
             stmt.execute(sql);
             stmt.execute(sqlAnimais);
             stmt.execute(sqlServicos);
+            stmt.execute(sqlHospedagens);
             System.out.println("Tabela clientes pronta!");
         } catch (SQLException e) {
             System.out.println("Erro ao criar tabela: " + e.getMessage());
@@ -126,6 +131,24 @@ public class Conexao {
             System.out.println("Servico salvo no banco de dados!");
         } catch (SQLException e) {
             System.out.println("Erro ao salvar servico: " + e.getMessage());
+        }
+    }
+    
+    public static void salvarHospedagem(String nomeAnimal, String nomeCliente, int idade, int dias, String dataInicio, int clienteId) {
+        String sql = "INSERT INTO hospedagens (nome_animal, nome_cliente, idade, dias, data_inicio, cliente_id) VALUES (?, ?, ?, ?, ?, ?)";
+        try {
+            Connection conexao = conectar();
+            PreparedStatement stmt = conexao.prepareStatement(sql);
+            stmt.setString(1, nomeAnimal);
+            stmt.setString(2, nomeCliente);
+            stmt.setInt(3, idade);
+            stmt.setInt(4, dias);
+            stmt.setString(5, dataInicio);
+            stmt.setInt(6, clienteId);
+            stmt.executeUpdate();
+            System.out.println("Hospedagem salva no banco de dados!");
+        } catch (SQLException e) {
+            System.out.println("Erro ao salvar hospedagem: " + e.getMessage());
         }
     }
 }
