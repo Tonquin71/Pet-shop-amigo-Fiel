@@ -40,18 +40,23 @@ public class Conexao {
         }
     }
 
-    public static void salvarCliente(String nome, String telefone) {
+    public static int salvarCliente(String nome, String telefone) {
         String sql = "INSERT INTO clientes (nome, telefone) VALUES (?, ?)";
         try {
             Connection conexao = conectar();
-            PreparedStatement stmt = conexao.prepareStatement(sql);
+            PreparedStatement stmt = conexao.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
             stmt.setString(1, nome);
             stmt.setString(2, telefone);
             stmt.executeUpdate();
             System.out.println("Cliente salvo no banco de dados!");
+            ResultSet chaves = stmt.getGeneratedKeys();
+            if (chaves.next()) {
+                return chaves.getInt(1);
+            }
         } catch (SQLException e) {
             System.out.println("Erro ao salvar cliente: " + e.getMessage());
         }
+        return -1;
     }
 
     public static void listarClientes() {

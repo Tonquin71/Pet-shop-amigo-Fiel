@@ -8,8 +8,7 @@ public class Parte1 {
 		Conexao.conectar();
 		Conexao.criarTabelas();
 		Conexao.listarClientes();
-		Conexao.salvarAnimal("Luna", "Cachorro", "Golden Retriever", 4, 24.5, 1);
-		Conexao.listarAnimaisDoCliente(1);
+		
 		System.out.print("Sistema Pet Shop Amigo Fiel Iniciado Com Sucesso\n");
 
 		Scanner scanner = new Scanner(System.in);
@@ -30,7 +29,7 @@ public class Parte1 {
 		String telefoneCliente = scanner.nextLine();
 
 		Cliente cliente = new Cliente(nomeCliente, telefoneCliente);
-		Conexao.salvarCliente(nomeCliente, telefoneCliente);
+		int clienteId = Conexao.salvarCliente(nomeCliente, telefoneCliente);
 		int quantidadeAnimais = 3;
 
 		Hospedagem[] hospedagens = new Hospedagem[50];
@@ -107,6 +106,7 @@ public class Parte1 {
 							animais[quantidadeAnimais] = novoAnimal;
 							cliente.adicionarAnimal(novoAnimal);
 							quantidadeAnimais++;
+							Conexao.salvarAnimal(nome, especie, raca, idade, peso, clienteId);
 
 							System.out.println("\nAnimal cadastrado com sucesso!");
 						}
