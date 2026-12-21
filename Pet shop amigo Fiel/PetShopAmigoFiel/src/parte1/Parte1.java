@@ -73,6 +73,7 @@ public class Parte1 {
 					case "1":
 						System.out.println("\n---- ANIMAIS CADASTRADOS ---");
 						cliente.exibirAnimais();
+						Conexao.listarAnimaisDoCliente(clienteId);
 						break;
 
 					case "2":
@@ -219,6 +220,8 @@ public class Parte1 {
 
 					case "5":
 						System.out.println("\n====== AGENDAMENTOS CADASTRADOS ======");
+						Conexao.listarServicosDoCliente(clienteId);
+						Conexao.listarHospedagensDoCliente(clienteId);
 
 						if (quantidadeServicos == 0 && quantidadeHospedagens == 0) {
 							System.out.println("Nenhum agendamento cadastrado.");

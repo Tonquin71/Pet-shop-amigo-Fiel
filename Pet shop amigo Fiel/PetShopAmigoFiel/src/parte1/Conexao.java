@@ -151,5 +151,34 @@ public class Conexao {
             System.out.println("Erro ao salvar hospedagem: " + e.getMessage());
         }
     }
+    
+    public static void listarServicosDoCliente(int clienteId) {
+        String sql = "SELECT * FROM servicos WHERE cliente_id = ?";
+        try {
+            Connection conexao = conectar();
+            PreparedStatement stmt = conexao.prepareStatement(sql);
+            stmt.setInt(1, clienteId);
+            ResultSet rs = stmt.executeQuery();
+            while (rs.next()) {
+                System.out.println(rs.getInt("id") + " - " + rs.getString("nome_animal") + " - " + rs.getString("tipo") + " - " + rs.getString("data") + " - R$ " + rs.getDouble("valor"));
+            }
+        } catch (SQLException e) {
+            System.out.println("Erro ao listar servicos: " + e.getMessage());
+        }
+    }
+    public static void listarHospedagensDoCliente(int clienteId) {
+        String sql = "SELECT * FROM hospedagens WHERE cliente_id = ?";
+        try {
+            Connection conexao = conectar();
+            PreparedStatement stmt = conexao.prepareStatement(sql);
+            stmt.setInt(1, clienteId);
+            ResultSet rs = stmt.executeQuery();
+            while (rs.next()) {
+                System.out.println(rs.getInt("id") + " - " + rs.getString("nome_animal") + " - " + rs.getInt("dias") + " dias - inicio " + rs.getString("data_inicio"));
+            }
+        } catch (SQLException e) {
+            System.out.println("Erro ao listar hospedagens: " + e.getMessage());
+        }
+    }
 }
 
