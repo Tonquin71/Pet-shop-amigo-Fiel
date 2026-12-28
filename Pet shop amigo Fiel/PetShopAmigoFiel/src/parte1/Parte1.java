@@ -8,6 +8,7 @@ public class Parte1 {
 		Conexao.conectar();
 		Conexao.criarTabelas();
 		Conexao.listarClientes();
+		
 		System.out.print("Sistema Pet Shop Amigo Fiel Iniciado Com Sucesso\n");
 
 		Scanner scanner = new Scanner(System.in);
@@ -28,7 +29,7 @@ public class Parte1 {
 		String telefoneCliente = scanner.nextLine();
 
 		Cliente cliente = new Cliente(nomeCliente, telefoneCliente);
-		Conexao.salvarCliente(nomeCliente, telefoneCliente);
+		int clienteId = Conexao.salvarCliente(nomeCliente, telefoneCliente);
 		int quantidadeAnimais = 3;
 
 		Hospedagem[] hospedagens = new Hospedagem[50];
@@ -72,6 +73,7 @@ public class Parte1 {
 					case "1":
 						System.out.println("\n---- ANIMAIS CADASTRADOS ---");
 						cliente.exibirAnimais();
+						Conexao.listarAnimaisDoCliente(clienteId);
 						break;
 
 					case "2":
@@ -105,6 +107,7 @@ public class Parte1 {
 							animais[quantidadeAnimais] = novoAnimal;
 							cliente.adicionarAnimal(novoAnimal);
 							quantidadeAnimais++;
+							Conexao.salvarAnimal(nome, especie, raca, idade, peso, clienteId);
 
 							System.out.println("\nAnimal cadastrado com sucesso!");
 						}
@@ -171,6 +174,7 @@ public class Parte1 {
 									valorServico);
 
 							quantidadeServicos++;
+							Conexao.salvarServico(nomeAnimalServico, tipoServico, dataServico, valorServico, clienteId);
 
 							System.out.println("\nServico agendado com sucesso!");
 							servicos[quantidadeServicos - 1].exibirDados();
@@ -208,6 +212,7 @@ public class Parte1 {
 									idade, dias, dataInicio);
 
 							quantidadeHospedagens++;
+							Conexao.salvarHospedagem(nomeAnimal, nomeClienteHospedagem, idade, dias, dataInicio, clienteId);
 
 							System.out.println("\nHospedagem agendada com sucesso!");
 						}
@@ -215,6 +220,8 @@ public class Parte1 {
 
 					case "5":
 						System.out.println("\n====== AGENDAMENTOS CADASTRADOS ======");
+						Conexao.listarServicosDoCliente(clienteId);
+						Conexao.listarHospedagensDoCliente(clienteId);
 
 						if (quantidadeServicos == 0 && quantidadeHospedagens == 0) {
 							System.out.println("Nenhum agendamento cadastrado.");
